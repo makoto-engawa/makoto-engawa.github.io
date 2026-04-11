@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>縁側だより — あの夏の記憶が、ここにある。</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Noto Serif JP',serif;background:#EEF4F8;color:#1E3A4A}
+nav{background:#EEF4F8;padding:16px 40px;display:flex;align-items:center;justify-content:space-between;border-bottom:0.5px solid rgba(168,200,220,0.4);position:sticky;top:0;z-index:100;backdrop-filter:blur(8px)}
+.nav-logo{font-size:18px;font-weight:500;color:#1E3A4A;letter-spacing:.25em;text-decoration:none}
+.nav-links{display:flex;gap:28px;list-style:none}
+.nav-links a{font-size:11px;font-weight:300;color:#8AAFC4;letter-spacing:.3em;text-decoration:none}
+.hero{position:relative;height:88vh;min-height:520px;overflow:hidden}
+.hero img{width:100%;height:100%;object-fit:cover;object-position:center 40%;display:block}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(30,58,74,0.1) 0%,rgba(30,58,74,0.55) 70%,rgba(30,58,74,0.85) 100%);display:flex;align-items:flex-end}
+.hero-content{padding:3rem 4rem 4rem}
+.hero-season{font-size:11px;letter-spacing:.6em;color:rgba(200,221,232,0.8);margin-bottom:1rem;font-weight:300}
+.hero-title{font-size:42px;font-weight:300;color:#fff;line-height:1.75;letter-spacing:.1em;margin-bottom:.9rem}
+.hero-desc{font-size:14px;font-weight:300;color:rgba(200,221,232,0.85);line-height:2.4;letter-spacing:.1em;margin-bottom:2rem}
+.hero-cta{display:inline-block;border:0.5px solid rgba(200,221,232,0.6);padding:10px 28px;font-size:12px;font-weight:300;color:#fff;letter-spacing:.3em;text-decoration:none;font-family:'Noto Serif JP',serif}
+.section{padding:4rem}
+.sec-label{font-size:10px;letter-spacing:.55em;color:#8AAFC4;padding-bottom:10px;border-bottom:0.5px solid rgba(168,200,220,0.4);margin-bottom:2rem}
+.photo-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.photo-card{overflow:hidden}
+.photo-card img{width:100%;height:240px;object-fit:cover;display:block;transition:transform .6s ease}
+.photo-card:hover img{transform:scale(1.03)}
+.photo-cap{background:#D8EAF2;padding:10px 14px}
+.photo-ttl{font-size:13px;font-weight:400;color:#1E3A4A;letter-spacing:.08em;margin-bottom:3px}
+.photo-sub{font-size:11px;font-weight:300;color:#8AAFC4;letter-spacing:.05em}
+.essay-list{display:flex;flex-direction:column;gap:14px}
+.essay-item{background:#fff;border:0.5px solid rgba(168,200,220,0.4);padding:1.25rem 1.5rem;display:flex;gap:16px}
+.essay-num{font-size:10px;font-weight:300;color:#8AAFC4;letter-spacing:.2em;padding-top:4px;white-space:nowrap}
+.essay-ttl{font-size:15px;font-weight:400;color:#1E3A4A;letter-spacing:.07em;margin-bottom:5px;line-height:1.7}
+.essay-lead{font-size:12px;font-weight:300;color:#5A7A90;line-height:2;letter-spacing:.04em}
+.essay-more{font-size:11px;font-weight:300;color:#8AAFC4;letter-spacing:.2em;margin-top:.75rem}
+.sound-sec{background:#1E3A4A;padding:3.5rem 4rem}
+.sound-heading{font-size:10px;letter-spacing:.5em;color:#3A607A;margin-bottom:.3rem}
+.sound-title{font-size:22px;font-weight:300;color:#B8D0DE;letter-spacing:.2em;margin-bottom:1.5rem}
+.sound-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.sound-item{background:#253F50;padding:12px 16px;display:flex;align-items:center;gap:12px}
+.sound-btn{width:32px;height:32px;border-radius:50%;border:0.5px solid #4A7A98;display:flex;align-items:center;justify-content:center;flex-shrink:0;cursor:pointer}
+.sound-name{font-size:13px;font-weight:400;color:#8AAFC4;letter-spacing:.07em;margin-bottom:2px}
+.sound-dur{font-size:11px;font-weight:300;color:#3A607A}
+footer{background:#EEF4F8;border-top:0.5px solid rgba(168,200,220,0.4);padding:2.5rem 4rem;display:flex;align-items:flex-end;justify-content:space-between}
+.footer-logo{font-size:17px;font-weight:300;color:#1E3A4A;letter-spacing:.3em;margin-bottom:.4rem}
+.footer-tag{font-size:11px;font-weight:300;color:#8AAFC4;letter-spacing:.2em}
+.footer-right{font-size:11px;font-weight:300;color:#8AAFC4;letter-spacing:.1em;text-align:right}
+@media(max-width:700px){nav{padding:12px 20px}.section{padding:2.5rem 1.5rem}.hero-content{padding:2rem 1.5rem 2.5rem}.hero-title{font-size:28px}.photo-grid{grid-template-columns:1fr}.sound-sec{padding:2.5rem 1.5rem}.sound-grid{grid-template-columns:1fr}.footer{flex-direction:column;gap:1rem;padding:2rem 1.5rem}}
+</style>
+</head>
+<body>
+<nav>
+  <a href="/" class="nav-logo">縁側だより</a>
+  <ul class="nav-links">
+    <li><a href="#photos">風景</a></li>
+    <li><a href="#essays">読みもの</a></li>
+    <li><a href="#sounds">音の庭</a></li>
+    <li><a href="#about">について</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <img src="https://shizublog5.wordpress.com/wp-content/uploads/2026/04/a_nostalgic_realistic_photograph_of_japanese_count-1775878002240.png" alt="田舎の夏風景">
+  <div class="hero-overlay">
+    <div class="hero-content">
+      <p class="hero-season">2025年　夏のはじまり</p>
+      <h1 class="hero-title">あの夏の記憶が、<br>ここにある。</h1>
+      <p class="hero-desc">仕事に疲れたとき、人に疲れたとき。<br>ふと思い出す風景の中で、ゆっくり息をしてください。</p>
+      <a href="#photos" class="hero-cta">風景をながめる　→</a>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="photos">
+  <p class="sec-label">最近の風景</p>
+  <div class="photo-grid">
+    <div class="photo-card">
+      <img src="https://shizublog5.wordpress.com/wp-content/uploads/2026/04/a_nostalgic_realistic_photograph_of_japanese_count-1775878002240.png" alt="夕暮れの田んぼ道">
+      <div class="photo-cap"><p class="photo-ttl">夕暮れの田んぼ道</p><p class="photo-sub">2025.07.12 — 三重県</p></div>
+    </div>
+    <div class="photo-card">
+      <img src="https://shizublog5.wordpress.com/wp-content/uploads/2026/04/asset_m42akc19j_1775878133911.jpg" alt="川遊びの子どもたち">
+      <div class="photo-cap"><p class="photo-ttl">川遊びの子どもたち</p><p class="photo-sub">2025.07.08 — 岐阜県</p></div>
+    </div>
+    <div class="photo-card">
+      <img src="https://shizublog5.wordpress.com/wp-content/uploads/2026/04/asset_1q37bc9um_1775878133911.jpg" alt="古民家の庭で、線香花火">
+      <div class="photo-cap"><p class="photo-ttl">古民家の庭で、線香花火</p><p class="photo-sub">2025.08.02 — 奈良県</p></div>
+    </div>
+    <div class="photo-card">
+      <img src="https://shizublog5.wordpress.com/wp-content/uploads/2026/04/asset_0tqut4f60_1775878133911.jpg" alt="夏祭りの夜">
+      <div class="photo-cap"><p class="photo-ttl">夏祭りの夜</p><p class="photo-sub">2025.08.10 — 京都府</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="essays" style="background:#fff;padding-top:0">
+  <p class="sec-label">読みもの</p>
+  <div class="essay-list">
+    <div class="essay-item"><span class="essay-num">ESSAY 01</span><div><p class="essay-ttl">縁側で飲む、冷えた麦茶のこと</p><p class="essay-lead">あの苦みと、ガラスのコップの冷たさ。祖母の家の夏は、いつもそこから始まった。</p><p class="essay-more">つづきを読む →</p></div></div>
+    <div class="essay-item"><span class="essay-num">ESSAY 02</span><div><p class="essay-ttl">あの川の冷たさを、まだ覚えている。</p><p class="essay-lead">子どもの頃、夏になると祖父に連れられて川へ行った。水の音が聞こえた瞬間から、胸がどきどきした。</p><p class="essay-more">つづきを読む →</p></div></div>
+    <div class="essay-item"><span class="essay-num">ESSAY 03</span><div><p class="essay-ttl">線香花火が落ちるまでの、あの時間</p><p class="essay-lead">じっと動かないで、息を止めて。火の玉が揺れるたびに、心臓がひやりとした。</p><p class="essay-more">つづきを読む →</p></div></div>
+    <div class="essay-item"><span class="essay-num">ESSAY 04</span><div><p class="essay-ttl">提灯の灯りに、導かれるように歩いた</p><p class="essay-lead">夏祭りの夜は、特別な匂いがした。焼きそばとソースの香り、夜風に乗ってくる太鼓の音。</p><p class="essay-more">つづきを読む →</p></div></div>
+  </div>
+</section>
+
+<section class="sound-sec" id="sounds">
+  <p class="sound-heading">SOUND GARDEN</p>
+  <p class="sound-title">音の庭へようこそ</p>
+  <div class="sound-grid">
+    <div class="sound-item"><div class="sound-btn"><svg width="10" height="12" viewBox="0 0 10 12"><path d="M1 1l8 5-8 5z" fill="#8AAFC4"/></svg></div><div><p class="sound-name">夏の蝉しぐれ</p><p class="sound-dur">3:24　— 里山</p></div></div>
+    <div class="sound-item"><div class="sound-btn"><svg width="10" height="12" viewBox="0 0 10 12"><path d="M1 1l8 5-8 5z" fill="#8AAFC4"/></svg></div><div><p class="sound-name">風鈴と風の音</p><p class="sound-dur">4:10　— 縁側</p></div></div>
+    <div class="sound-item"><div class="sound-btn"><svg width="10" height="12" viewBox="0 0 10 12"><path d="M1 1l8 5-8 5z" fill="#8AAFC4"/></svg></div><div><p class="sound-name">用水路のせせらぎ</p><p class="sound-dur">5:00　— 田んぼ</p></div></div>
+    <div class="sound-item"><div class="sound-btn"><svg width="10" height="12" viewBox="0 0 10 12"><path d="M1 1l8 5-8 5z" fill="#8AAFC4"/></svg></div><div><p class="sound-name">夕立のあとの雨音</p><p class="sound-dur">6:30　— 軒先</p></div></div>
+  </div>
+</section>
+
+<footer id="about">
+  <div><p class="footer-logo">縁側だより</p><p class="footer-tag">「ただいま」と言える、インターネットの縁側。</p></div>
+  <div class="footer-right"><p>© 2025 縁側だより</p></div>
+</footer>
+</body>
+</html>
